@@ -2,6 +2,8 @@
 
 让 agent 看见本机的 **XIOM 网关**：现在在服务哪些模型、哪些渠道正在冷却、网关是不是还活着。
 
+**[下载 XIOM](https://junagent.github.io/xiom/)** · [配置指南](https://junagent.github.io/xiom/guide/) · [Pro 与价格](https://junagent.github.io/xiom/buy/) —— 这两个工具读的就是它跑起来的网关。
+
 XIOM 是一个 Windows 桌面程序，把本机已经登录好的模型入口和自填的 API Key 汇成一个本地 OpenAI / Anthropic 兼容端点（默认 `http://127.0.0.1:8326`）。它自己维护一份模型目录 `catalog.json`，记录每个模型的调用成败、首字延迟、是否支持工具调用、是否正在熔断冷却。
 
 平时这些信息只在 XIOM 的界面里。装上这个插件后，agent 可以直接问：

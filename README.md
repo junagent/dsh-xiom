@@ -2,6 +2,8 @@
 
 Let the agent see the **XIOM gateway** running on this machine: which models it is serving right now, which upstream channels are cooling after failures, and whether the gateway is still up.
 
+**[Download XIOM](https://junagent.github.io/xiom/)** · [Configuration guides](https://junagent.github.io/xiom/guide/) · [Pro / pricing](https://junagent.github.io/xiom/buy/) — these tools read the gateway it runs.
+
 XIOM is a Windows desktop app that folds the model access already present on your own machine — accounts you signed into, plus API keys you pasted in — into one local OpenAI / Anthropic-compatible endpoint at `http://127.0.0.1:8326`. It maintains a model catalog on disk (`catalog.json`) recording per-model call counts, time to first byte, whether the model was probed as tool-capable, and whether it is cooling after failures.
 
 Normally that information lives only inside XIOM's own window. With this plugin the agent can just ask:
