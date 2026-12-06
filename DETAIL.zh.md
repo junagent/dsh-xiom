@@ -95,3 +95,17 @@ agent → xiom_models({ healthyOnly: true, limit: 10 })
 - 不出本机。只访问 `127.0.0.1` 与本机文件。
 - 不需要密钥。这是刻意的：`/v1/models` 要密钥，工具就不能依赖它。
 - 网关没跑时明确回「没应答」，不抛异常。
+
+## 附带的 CLI：wire-dsh
+
+面板里两个工具是只读的，只回答「网关活着吗、在服务哪些模型」。
+`scripts/wire-dsh.mjs` 做另一件事：把 XIOM 的 catalog.json 变成一段可粘贴的
+`providers.xiom` 配置，供 DSH profile 使用。
+
+- `node scripts/wire-dsh.mjs` 打印配置块（按成功次数排序，默认只列当前可用、未被隐藏、
+  未熔断的模型）。
+- `--check` 读 profile 里的 `cordis.patch.yml`，报告是否已接、列了几个模型、目录里
+  有几个可用模型没被列进去。
+- `--all` 连隐藏与熔断中的一起列；`--limit N` 截断；`--json` 输出机器可读结果。
+
+它不写 profile。写配置这件事留给人：脚本看不到文件其余部分，改坏了没人能回滚。

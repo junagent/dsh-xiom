@@ -1,6 +1,6 @@
 {
   "name": "dsh-xiom",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Let the agent see the XIOM local gateway: which models it is serving right now, and whether it is healthy.",
   "type": "module",
   "main": "index.js",
@@ -14,11 +14,12 @@
   "files": [
     "index.js",
     "cordis.patch.yml",
+    "scripts/wire-dsh.mjs",
     "locale/*.json",
-    "icon.png",
     "README.md",
     "README.zh.md",
     "DETAIL.zh.md",
+    "icon.png",
     "LICENSE"
   ],
   "keywords": [
@@ -49,5 +50,12 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "bin": {
+    "wire-dsh": "./scripts/wire-dsh.mjs"
+  },
+  "scripts": {
+    "wire": "node scripts/wire-dsh.mjs",
+    "wire:check": "node scripts/wire-dsh.mjs --check"
   }
 }

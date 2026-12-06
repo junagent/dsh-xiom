@@ -36,6 +36,26 @@ XIOM 是一个 Windows 桌面程序，把本机已经登录好的模型入口和
 
 这个工具**不要求 XIOM 正在运行** —— 它只读磁盘上的目录文件。
 
+## 把 DSH 接到网关上
+
+两个工具告诉 agent XIOM 正在服务哪些模型。这个仓库还带一个小 CLI，把同一份目录
+变成 DSH profile 里的 provider 块 —— 那个 profile 里的模型列表不再是人手抄一次
+就再也不管的清单。
+
+```bash
+node scripts/wire-dsh.mjs             # 打印 providers.xiom 块
+node scripts/wire-dsh.mjs --check      # 我的 profile 接了吗？过时多少？
+node scripts/wire-dsh.mjs --limit 20   # 只列前 20 个
+```
+
+`--check` 读你的 profile patch（`$DSH_PROFILE_DIR`，默认 `~/.dsh/profiles/desktop`），
+报告 `providers.xiom` 有没有声明、列了几个模型、以及 XIOM 现在能服务但 profile 里
+没提的模型还有几个。在「XIOM 在跑、profile 是几周前手配的」那种机器上，最后一个
+数字才是有用的。
+
+脚本从不写你的 profile。块自己粘 —— 一个看不见文件其余部分的脚本去改另一个程序的
+活配置，就是 profile 被搞坏的方式。
+
 ## 安装
 
 ### 从本地目录

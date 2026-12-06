@@ -36,6 +36,28 @@ Purpose: check which model ids really exist before choosing one, and see the rea
 
 This tool **does not need XIOM to be running** — it only reads the catalog file.
 
+## Wire DSH to the gateway
+
+The two tools tell the agent what XIOM is serving. This repo also ships a small
+CLI that turns the same catalog into a provider block for your DSH profile, so the
+model list in that profile stops being a list someone typed once.
+
+```bash
+node scripts/wire-dsh.mjs             # print the providers.xiom block
+node scripts/wire-dsh.mjs --check      # is my profile wired, and how stale is it?
+node scripts/wire-dsh.mjs --limit 20   # keep the block short
+```
+
+`--check` reads your profile patch (`$DSH_PROFILE_DIR`, default
+`~/.dsh/profiles/desktop`) and reports whether `providers.xiom` is declared, how
+many models it lists, and how many models XIOM serves right now that the profile
+does not mention. On a machine where XIOM is running and the profile was wired by
+hand weeks ago, that last number is the useful one.
+
+The script never writes to your profile. Paste the block yourself: editing another
+program's live config from a script that cannot see the rest of the file is how
+profiles break.
+
 ## Install
 
 ### From a local directory
