@@ -1,0 +1,7 @@
+# dsh bundle layer: mount dsh-xiom, which registers two read-only tools that
+# look at the XIOM local gateway (its /health endpoint and the catalog.json it
+# writes on disk). Add `config:` under the entry to override baseUrl, dataDir
+# or timeoutMs.
+- insert:
+    - id: xiom
+      name: dsh-xiom

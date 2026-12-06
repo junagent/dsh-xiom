@@ -1,0 +1,53 @@
+{
+  "name": "dsh-xiom",
+  "version": "1.0.0",
+  "description": "Let the agent see the XIOM local gateway: which models it is serving right now, and whether it is healthy.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "icon": "./icon.png",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.png",
+    "README.md",
+    "README.zh.md",
+    "DETAIL.zh.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "xiom",
+    "gateway",
+    "llm-gateway",
+    "openai-compatible",
+    "local-first",
+    "model-catalog"
+  ],
+  "homepage": "https://junagent.github.io/xiom/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/junagent/dsh-xiom.git"
+  },
+  "bugs": {
+    "url": "https://github.com/junagent/dsh-xiom/issues"
+  },
+  "author": "junagent",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "XIOM Gateway",
+    "description": "Let the agent see the local XIOM gateway: which models it is serving right now, which channels are cooling, and whether it is still up"
+  }
+}

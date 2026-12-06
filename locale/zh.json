@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "XIOM 网关",
+    "description": "让 agent 看见本机 XIOM 网关：现在在服务哪些模型、哪些渠道正在冷却、网关是不是还活着",
+    "detail": "DETAIL.zh.md"
+  }
+}
